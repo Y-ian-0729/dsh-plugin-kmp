@@ -1,0 +1,54 @@
+{
+  "name": "dsh-plugin-kmp",
+  "version": "0.1.1",
+  "description": "哪里不会点哪里 · 英文工作过程自动翻译、独立讲解与知识卡片",
+  "license": "SEE LICENSE IN LICENSE",
+  "repository": { "type": "git", "url": "git+https://github.com/Y-ian-0729/dsh-plugin-kmp.git" },
+  "homepage": "https://github.com/Y-ian-0729/dsh-plugin-kmp#readme",
+  "bugs": { "url": "https://github.com/Y-ian-0729/dsh-plugin-kmp/issues" },
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "lib",
+    "locale",
+    "cordis.patch.yml",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "dsh": ">=0.3.0-rc.4 <=0.4.0-rc.1"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-api-remotes",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-chat",
+        "@deepseek-ai/dsh-client-ui-sidebar-right"
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/*.test.mjs",
+    "release": "npm run build && npm test && node scripts/package.mjs"
+  },
+  "devDependencies": {
+    "@vscode/markdown-it-katex": "1.1.2",
+    "esbuild": "0.25.12",
+    "fflate": "0.8.2",
+    "markdown-it": "15.0.2",
+    "playwright-core": "1.63.0"
+  }
+}

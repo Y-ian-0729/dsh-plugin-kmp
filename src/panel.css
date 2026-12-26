@@ -1,0 +1,128 @@
+.kmph-root {
+  --kmph-paper: light-dark(#fff,#1c1d21);
+  --kmph-ink: light-dark(#20232b,#eceef4);
+  --kmph-muted: light-dark(#626b79,#afb5c2);
+  --kmph-faint: light-dark(#858d9e,#939ba9);
+  --kmph-soft: light-dark(#f4f6f9,#292b32);
+  --kmph-rule: light-dark(#e4e8ef,#3b3e49);
+  --kmph-accent: light-dark(#2b56c6,#a3beff);
+  --kmph-on: light-dark(#fff,#0e204a);
+  --kmph-hint: light-dark(#ecf2ff,#283656);
+  --kmph-bad: light-dark(#ab392e,#ffab96);
+  --kmph-good: light-dark(#147059,#84ddbc);
+  --kmph-gutter: clamp(12px,4%,22px);
+  width:100%; height:100%; min-width:0; min-height:0;
+  display:flex; flex-direction:column; overflow:hidden; container-type:inline-size;
+  font:400 14px/1.65 "Segoe UI","PingFang SC","Microsoft YaHei UI",sans-serif;
+  color:var(--kmph-ink); background:var(--kmph-paper);
+  overflow-wrap:anywhere; text-align:left; user-select:text; -webkit-user-select:text;
+}
+.kmph-root *, .kmph-root *::before, .kmph-root *::after {box-sizing:border-box}
+.kmph-root [hidden] {display:none!important}
+.kmph-root .kmph-content {display:flex; flex-direction:column; flex:1; min-height:0; min-width:0}
+.kmph-root .kmph-scroll {min-height:0; min-width:0; flex:1; overflow:auto; overscroll-behavior:contain; scrollbar-width:thin}
+.kmph-root .kmph-row {display:flex; align-items:center; gap:6px; flex-wrap:wrap; min-width:0}
+.kmph-root .kmph-stack {display:flex; flex-direction:column; gap:13px; min-width:0}
+.kmph-root .kmph-stack > * {flex-shrink:0}
+.kmph-root .kmph-spread {justify-content:space-between}
+.kmph-root .kmph-pad {padding:10px var(--kmph-gutter)}
+.kmph-root .kmph-body {padding:8px var(--kmph-gutter) 22px}
+.kmph-root .kmph-divider {border-top:1px solid var(--kmph-rule); padding-top:12px}
+.kmph-root .kmph-ico {display:block; width:16px; height:16px; flex:none}
+.kmph-root .kmph-btn, .kmph-root .kmph-card {
+  font:inherit; text-transform:none; cursor:pointer; appearance:none; margin:0;
+  background:transparent; color:var(--kmph-muted); user-select:none; -webkit-user-select:none;
+  border:1px solid transparent; border-radius:9px;
+}
+.kmph-root .kmph-btn {display:inline-flex; flex-shrink:0; align-items:center; justify-content:center; gap:5px; padding:6px 9px; font-size:13px; line-height:1.45}
+.kmph-root .kmph-btn:hover:enabled, .kmph-root .kmph-card:hover {color:var(--kmph-ink); background:var(--kmph-soft)}
+.kmph-root .kmph-btn:disabled {opacity:.55; cursor:default}
+.kmph-root .kmph-btn:active:enabled {opacity:.8}
+.kmph-root :is(button,input,textarea,select):focus-visible {outline:2px solid var(--kmph-accent); outline-offset:1px}
+.kmph-root .kmph-btn.kmph-primary {background:var(--kmph-accent); color:var(--kmph-on); padding-inline:12px; font-weight:600}
+.kmph-root .kmph-btn.kmph-primary:hover:enabled {background:var(--kmph-accent); color:var(--kmph-on); filter:brightness(1.09)}
+.kmph-root .kmph-btn.kmph-danger, .kmph-root .kmph-btn.kmph-danger:hover:enabled {color:var(--kmph-bad)}
+.kmph-root .kmph-btn.kmph-outline {border-color:var(--kmph-rule); color:var(--kmph-ink)}
+.kmph-root .kmph-btn.kmph-center {display:flex; margin:0 auto 12px; color:var(--kmph-accent)}
+.kmph-root .kmph-btn.kmph-running {color:var(--kmph-good); font-size:12px}
+.kmph-root .kmph-running::before {content:""; width:6px; height:6px; border-radius:50%; background:currentColor}
+.kmph-root .kmph-header {display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; border-bottom:1px solid var(--kmph-rule); padding:12px var(--kmph-gutter)}
+.kmph-root .kmph-brand {display:flex; gap:7px; align-items:center; font-weight:600; font-size:14px}
+.kmph-root .kmph-brand .kmph-ico {width:22px; height:22px; color:var(--kmph-accent)}
+.kmph-root .kmph-header nav, .kmph-root .kmph-switch {display:flex; gap:2px; border-radius:10px; background:var(--kmph-soft); padding:3px}
+.kmph-root :is(.kmph-header nav,.kmph-switch) .kmph-btn {padding:4px 9px; border-radius:7px; font-size:12px; flex:1}
+.kmph-root .kmph-btn[aria-pressed=true], .kmph-root .kmph-btn[aria-pressed=true]:hover {
+  background:var(--kmph-paper); color:var(--kmph-accent); font-weight:600; box-shadow:0 1px 4px light-dark(#15234b13,#05070c55)
+}
+.kmph-root .kmph-notice {padding:7px var(--kmph-gutter); font-size:13px; color:var(--kmph-accent); background:var(--kmph-hint); max-height:23%; overflow:auto}
+.kmph-root .kmph-error {color:var(--kmph-bad); font-size:13px; line-height:1.55}
+.kmph-root .kmph-help, .kmph-root .kmph-foot {font-size:12px; line-height:1.55; color:var(--kmph-muted)}
+.kmph-root .kmph-options {display:grid; gap:13px; padding:13px; margin:0 var(--kmph-gutter) 10px; border-radius:12px; background:var(--kmph-soft); overflow:auto; min-height:0}
+.kmph-root .kmph-label {display:grid; gap:5px; font-size:13px; font-weight:500}
+.kmph-root .kmph-check {display:flex; align-items:center; gap:8px; font-size:13px; cursor:pointer}
+.kmph-root .kmph-check input {width:15px; height:15px; appearance:auto; margin:0; accent-color:var(--kmph-accent)}
+.kmph-root :is(input[type=search],textarea,select) {
+  border:1px solid var(--kmph-rule); border-radius:10px; padding:8px 11px;
+  width:100%; min-width:0; font:400 14px/1.55 "Segoe UI","Microsoft YaHei UI",sans-serif;
+  color:var(--kmph-ink); background:var(--kmph-paper); user-select:text; -webkit-user-select:text;
+}
+.kmph-root input[type=search] {flex:1 1 120px}
+.kmph-root select {appearance:auto}
+.kmph-root textarea {display:block; resize:vertical; min-height:56px}
+.kmph-root :is(input,textarea)::placeholder {color:var(--kmph-muted); opacity:.9}
+.kmph-root .kmph-empty {display:flex; flex-direction:column; gap:9px; align-items:center; text-align:center; padding:clamp(12px,12%,64px) 8px; margin:0 auto; max-width:310px; color:var(--kmph-muted); font-size:13px}
+.kmph-root .kmph-empty strong {color:var(--kmph-ink); font-size:16px; font-weight:600}
+.kmph-root .kmph-empty .kmph-ico {box-sizing:content-box; width:22px; height:22px; padding:10px; color:var(--kmph-accent); border-radius:14px; background:var(--kmph-hint)}
+.kmph-root .kmph-feed {padding:8px var(--kmph-gutter) 0}
+.kmph-root .kmph-feed ol {list-style:none; margin:0; padding:0}
+.kmph-root .kmph-item {padding:0 0 16px 21px; position:relative; display:block; min-width:0; margin:0}
+.kmph-root .kmph-item > .kmph-spread {font-size:12px; color:var(--kmph-muted); margin-bottom:2px}
+.kmph-root .kmph-item::before {content:""; position:absolute; top:5px; left:1px; height:10px; width:10px; border-radius:50%; border:2px solid var(--kmph-faint); background:var(--kmph-paper)}
+.kmph-root .kmph-item:not(:last-child)::after {content:""; position:absolute; top:19px; bottom:0; left:5px; border-left:1px solid var(--kmph-rule)}
+.kmph-root .kmph-live::before {border-color:var(--kmph-accent); background:var(--kmph-accent); box-shadow:0 0 0 3px var(--kmph-hint)}
+.kmph-root .kmph-live > .kmph-spread {color:var(--kmph-accent)}
+.kmph-root .kmph-failed::before {border-color:var(--kmph-bad)}
+.kmph-root .kmph-text {white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.7; min-width:0}
+.kmph-root .kmph-quote {padding-left:9px; margin-top:6px; border-left:2px solid var(--kmph-rule); font-size:13px; color:var(--kmph-muted)}
+.kmph-root .kmph-tools {gap:3px; margin-top:3px}
+.kmph-root .kmph-tools .kmph-btn {padding:4px 6px; color:var(--kmph-accent); font-size:12px}
+.kmph-root .kmph-tools .kmph-btn:hover:enabled {color:var(--kmph-accent); background:var(--kmph-hint)}
+.kmph-root .kmph-tools .kmph-ico {width:14px; height:14px}
+.kmph-root .kmph-foot {padding:8px var(--kmph-gutter); min-height:38px; border-top:1px solid var(--kmph-rule)}
+.kmph-root .kmph-foot .kmph-btn {padding:3px 6px; color:var(--kmph-accent)}
+.kmph-root .kmph-history {display:flex; align-items:center; gap:5px 10px; flex-wrap:wrap; padding-top:6px}
+.kmph-root .kmph-history .kmph-btn {font-size:12px; padding:5px 8px}
+.kmph-root .kmph-composer {border-top:1px solid var(--kmph-rule); padding:10px var(--kmph-gutter); gap:8px; max-height:55%; overflow:auto}
+.kmph-root .kmph-composer textarea {max-height:180px}
+.kmph-root .kmph-question {padding:9px 14px; max-width:92%; margin-left:auto; background:var(--kmph-soft); border-radius:14px 14px 4px 14px}
+.kmph-root .kmph-question img,.kmph-root .kmph-thumb {max-height:150px; width:auto; max-width:100%; display:block; object-fit:contain; border-radius:7px}
+.kmph-root .kmph-thumb {max-height:56px; max-width:90px}
+.kmph-root .kmph-answer {min-width:0; overflow-wrap:anywhere; line-height:1.75}
+.kmph-root .kmph-answer :is(pre,table) {max-width:100%; overflow:auto}
+.kmph-root .kmph-answer pre {padding:11px; background:var(--kmph-soft); border-radius:9px; font-size:13px; white-space:pre}
+.kmph-root .kmph-answer img {max-width:100%}
+.kmph-root .kmph-answer :is(ul,ol) {padding-left:1.4em}
+.kmph-root .kmph-answer > :first-child {margin-top:0}
+.kmph-root .kmph-answer > :last-child {margin-bottom:0}
+.kmph-root h2 {font-size:17px; line-height:1.5; margin:0; font-weight:600}
+.kmph-root .kmph-card {width:100%; color:var(--kmph-ink); padding:13px 9px; text-align:left; display:grid; gap:4px; overflow-wrap:anywhere}
+.kmph-root .kmph-card + .kmph-card {border-top:1px solid var(--kmph-rule)}
+.kmph-root .kmph-card span,.kmph-root .kmph-card strong {overflow:hidden; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2}
+.kmph-root .kmph-card span {font-size:13px; color:var(--kmph-muted)}
+.kmph-root .kmph-card small {font-size:12px; color:var(--kmph-muted)}
+@container (max-width:425px) {
+  .kmph-root .kmph-header nav {width:100%}
+  .kmph-root .kmph-header {gap:8px; padding-block:9px}
+  .kmph-root .kmph-switch .kmph-btn {padding-inline:7px}
+  .kmph-root .kmph-header nav .kmph-ico {width:14px; height:14px}
+}
+@container (max-width:325px) {
+  .kmph-root .kmph-header nav .kmph-ico {display:none}
+  .kmph-root .kmph-switch .kmph-btn {padding-inline:5px}
+  .kmph-root .kmph-pad .kmph-btn {padding-inline:5px}
+  .kmph-root .kmph-pad .kmph-row {gap:0}
+}
+@media (pointer:coarse) {
+  .kmph-root .kmph-btn {min-width:40px; min-height:42px}
+  .kmph-root :is(input[type=search],textarea,select) {font-size:16px}
+}
